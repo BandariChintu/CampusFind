@@ -1,0 +1,81 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browse Items | CampusFind</title>
+
+    <link rel="stylesheet" href="{% static '/css/browse.css' %}">
+</head>
+
+<body>
+
+    <h1>Browse Lost & Found Items</h1>
+    <form method="GET" action="{% url 'search_items' %}">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search item name"
+        value="{{ request.GET.search }}"
+    >
+
+    <select name="category">
+
+    <option value="">All Categories</option>
+
+    <option value="Electronics"
+        {% if request.GET.category == "Electronics" %}selected{% endif %}>
+        Electronics
+    </option>
+
+    <option value="fashion"
+        {% if request.GET.category == "fashion" %}selected{% endif %}>
+        Fashion
+    </option>
+
+    <option value="lifestyle"
+        {% if request.GET.category == "lifestyle" %}selected{% endif %}>
+        Lifestyle
+    </option>
+
+</select>
+
+    <button type="submit">Search</button>
+
+</form>
+
+    <div class="items-container">
+
+        {% for item in items %}
+
+            <div class="item-card">
+
+                <h3>{{ item.item_name }}</h3>
+
+                <p><strong>Category:</strong> {{ item.category }}</p>
+
+                <p>{{ item.description }}</p>
+
+                <p><strong>Location:</strong> {{ item.location }}</p>
+
+                <p><strong>Date:</strong> {{ item.item_date }}</p>
+
+                <p><strong>Type:</strong> {{ item.item_type }}</p>
+
+                <p><strong>Reported by:</strong> {{ item.student.student_name }}</p>
+
+                <span class="status">{{ item.status }}</span>
+
+            </div>
+
+        {% empty %}
+
+            <p>No matching items found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

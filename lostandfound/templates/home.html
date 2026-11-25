@@ -1,0 +1,73 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFind | Lost & Found</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>CampusFind</h2>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'search_items' %}">Browse Items</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <h1>Lost Something on Campus?</h1>
+
+        <p>
+            Don't worry! CampusFind helps you reconnect
+            with your missing belongings.
+        </p>
+
+        <form class="search-box"
+              action="{% url 'search_items' %}"
+              method="GET">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search for lost items..."
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <div class="hero-buttons">
+            <a href="{% url 'report_lost_item' %}" class="lost-btn">
+    Report Lost Item
+</a>
+
+<a href="{% url 'report_found_item' %}" class="found-btn">
+    Report Found Item
+</a>
+        </div>
+
+    </section>
+
+    <section id="about">
+        <h2>About CampusFind</h2>
+        <p>CampusFind helps students report and find lost belongings on campus.</p>
+    </section>
+
+    <footer id="contact">
+        <p>© 2026 CampusFind | Campus Lost & Found Management System</p>
+    </footer>
+
+</body>
+</html>

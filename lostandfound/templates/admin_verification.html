@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Verification | CampusFind</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .item-card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 900px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .image-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .image-container img {
+            width: 180px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 8px 5px 0 0;
+            color: white;
+        }
+
+        .verify-btn {
+            background: #198754;
+        }
+
+        .reject-btn {
+            background: #dc3545;
+        }
+
+        .message {
+            text-align: center;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CampusFind - Admin Verification</h1>
+
+    <h2>Pending Items</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% for item in pending_items %}
+
+        <div class="item-card">
+
+            <h3>{{ item.item_name }}</h3>
+
+            <p><strong>Type:</strong> {{ item.item_type }}</p>
+            <p><strong>Category:</strong> {{ item.category }}</p>
+            <p><strong>Color:</strong> {{ item.color }}</p>
+            <p><strong>Description:</strong> {{ item.description }}</p>
+            <p><strong>Location:</strong> {{ item.location }}</p>
+            <p><strong>Date:</strong> {{ item.item_date }}</p>
+            <p><strong>Reported by:</strong> {{ item.student.student_name }}</p>
+
+            <h4>Uploaded Item Photos</h4>
+
+            <div class="image-container">
+
+                {% for item_image in item.images.all %}
+
+                    <div>
+                        <img src="{{ item_image.image.url }}"
+                             alt="{{ item.item_name }} photo"
+                             loading="lazy">
+                        <p>Photo {{ forloop.counter }}</p>
+                    </div>
+
+                {% empty %}
+
+                    <p>No additional photos uploaded.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <p>
+                <strong>Verification:</strong>
+                {{ item.verification_status }}
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="item_id"
+                       value="{{ item.id }}">
+
+                <label><strong>Verification Notes:</strong></label>
+
+                <textarea name="verification_notes"
+                          placeholder="Enter verification comments..."
+                          required></textarea>
+
+                <br>
+
+                <button type="submit"
+                        name="action"
+                        value="Verify"
+                        class="verify-btn">
+                    Verify Item
+                </button>
+
+                <button type="submit"
+                        name="action"
+                        value="Reject"
+                        class="reject-btn">
+                    Reject Item
+                </button>
+
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <p>No pending items available.</p>
+
+    {% endfor %}
+
+</body>
+</html>

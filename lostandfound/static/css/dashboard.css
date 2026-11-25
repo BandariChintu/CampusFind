@@ -1,0 +1,716 @@
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fc;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #1565c0, #1976d2);
+    color: white;
+    padding: 25px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* Main content */
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* Sections */
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+section h2 {
+    color: #1565c0;
+    margin-bottom: 20px;
+}
+
+/* Welcome section */
+section:first-child p {
+    margin-top: 10px;
+    color: #666;
+}
+
+/* Action buttons */
+section a {
+    display: inline-block;
+    background-color: #1976d2;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    margin: 5px 10px 5px 0;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+section a:hover {
+    background-color: #0d47a1;
+}
+
+/* Item cards */
+.item-card {
+    display: inline-block;
+    vertical-align: top;
+    width: calc(33.33% - 18px);
+    margin: 8px;
+    padding: 20px;
+    background-color: #f8fbff;
+    border: 1px solid #dce8f5;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.item-card h3 {
+    color: #1565c0;
+    margin-bottom: 15px;
+}
+
+.item-card p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+    .item-card {
+        width: calc(50% - 18px);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .item-card {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
+.logout-btn {
+    display: inline-block;
+    background-color: white;
+    color: #2563eb;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 10px;
+    left: 100px;
+}
+
+.logout-btn:hover {
+    background-color: #e5e7eb;
+}
+
+
+.pending {
+    background-color: #fef3c7;
+    color: #92400e;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.approved {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.rejected {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+
+.claim-btn {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.claim-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.own-item {
+    color: #64748b;
+    font-weight: bold;
+    margin-top: 10px;
+}
+.delete-btn {
+    display: inline-block;
+    padding: 8px 15px;
+    margin: 5px;
+    background-color: #dc2626;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+}
+
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+    color: #555;
+    font-size: 16px;
+}
+
+.stat-card p {
+    color: #2563eb;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.item-image {
+    width: 180px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+}
+
+.no-image {
+    color: #888;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.strong-match {
+    color: green;
+    font-weight: bold;
+}
+
+.moderate-match {
+    color: orange;
+    font-weight: bold;
+}
+
+.low-match {
+    color: red;
+    font-weight: bold;
+}
+
+
+.explanation-list {
+    list-style: none;
+    padding: 0;
+}
+
+.explanation-list li {
+    margin: 10px 0;
+}
+
+.status-matched,
+.status-similar,
+.status-different,
+.status-unavailable {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-matched {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-similar {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-different {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.status-unavailable {
+    background-color: #e2e3e5;
+    color: #383d41;
+}
+
+
+
+/* ===== Possible Matches Section ===== */
+
+.matches-section {
+    width: 95%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.matches-header {
+    margin-bottom: 25px;
+}
+
+.matches-header h2 {
+    font-size: 28px;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.matches-header p {
+    color: #64748b;
+}
+
+
+/* ===== Main Match Card ===== */
+
+.match-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.match-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 12px;
+}
+
+.match-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #64748b;
+    letter-spacing: 1.5px;
+}
+
+.match-card-header h3 {
+    margin-top: 6px;
+    color: #1e293b;
+}
+
+
+/* ===== Match Badges ===== */
+
+.match-badge {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.strong-match {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.moderate-match {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.low-match {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* ===== Lost and Found Comparison ===== */
+
+.comparison-container {
+    display: grid;
+    grid-template-columns: 1fr 55px 1fr;
+    align-items: stretch;
+    gap: 15px;
+}
+
+.comparison-box {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    min-width: 0;
+}
+
+.lost-box {
+    background: #eff6ff;
+}
+
+.found-box {
+    background: #f0fdf4;
+}
+
+.item-type-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.item-type-heading h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.item-icon {
+    font-size: 22px;
+}
+
+.comparison-box h3 {
+    font-size: 21px;
+    color: #1e293b;
+    margin-bottom: 18px;
+    text-transform: capitalize;
+}
+
+
+/* ===== Item Details ===== */
+
+.item-details p {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    color: #475569;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.item-details strong {
+    color: #1e293b;
+    font-size: 12px;
+}
+
+
+/* ===== VS Divider ===== */
+
+.comparison-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.comparison-divider span {
+    background: #1e293b;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* ===== Image Buttons ===== */
+
+.image-toggle-btn {
+    background: #1e40af;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.image-toggle-btn:hover {
+    background: #1e3a8a;
+}
+
+.match-images {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.item-image {
+    width: 120px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+}
+
+.no-image {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+
+/* ===== Similarity Score ===== */
+
+.similarity-container {
+    margin: 30px 0;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.similarity-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.similarity-heading h3 {
+    font-size: 17px;
+    color: #1e293b;
+}
+
+.similarity-value {
+    font-size: 25px;
+    font-weight: bold;
+    color: #15803d;
+}
+
+.similarity-track {
+    width: 100%;
+    height: 11px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.similarity-fill {
+    height: 100%;
+    background: #16a34a;
+    border-radius: 20px;
+}
+
+
+/* ===== Matching Explanations ===== */
+
+.matching-details h3 {
+    font-size: 18px;
+    color: #1e293b;
+    margin-bottom: 18px;
+}
+
+.explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.explanation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.status-matched,
+.status-similar,
+.status-different,
+.status-unavailable {
+    font-size: 12px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.status-matched {
+    color: #15803d;
+}
+
+.status-similar {
+    color: #b45309;
+}
+
+.status-different {
+    color: #dc2626;
+}
+
+.status-unavailable {
+    color: #64748b;
+}
+
+
+/* ===== Claim Button ===== */
+
+.claim-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.claim-btn {
+    display: inline-block;
+    padding: 13px 24px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.claim-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+
+/* ===== No Matches ===== */
+
+.no-matches {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    color: #64748b;
+}
+
+
+/* ===== Responsive Design ===== */
+
+@media (max-width: 700px) {
+
+    .match-card {
+        padding: 15px;
+    }
+
+    .comparison-container {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-divider {
+        padding: 5px;
+    }
+
+    .explanation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .match-card-header {
+        align-items: flex-start;
+    }
+
+    .claim-container {
+        justify-content: stretch;
+    }
+
+    .claim-btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .similarity-heading h3 {
+        font-size: 15px;
+    }
+
+    .similarity-value {
+        font-size: 21px;
+    }
+
+}
+
+
+.resolve-btn {
+    display: inline-block;
+    background-color: #16a34a;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.resolve-btn:hover {
+    background-color: #15803d;
+}
+
+/* Keep the form from disturbing the card layout */
+.item-card form {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}   

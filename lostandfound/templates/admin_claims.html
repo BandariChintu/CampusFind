@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Claims | CampusFind</title>
+</head>
+<body>
+
+    <h1>CampusFind - Admin Claims</h1>
+    <h2>Pending Claims</h2>
+
+    {% for claim in pending_claims %}
+        <div class="claim-card">
+
+            <h3>Claim for: {{ claim.item.item_name }}</h3>
+
+            <p><strong>Claimed By:</strong>
+                {{ claim.student.student_name }}
+            </p>
+
+            <p><strong>Roll Number:</strong>
+                {{ claim.student.roll_number }}
+            </p>
+
+            <p><strong>Contact Number:</strong>
+                {{ claim.contact_number }}
+            </p>
+
+            <p><strong>Claim Description:</strong>
+                {{ claim.claim_description }}
+            </p>
+
+            <p><strong>Item Location:</strong>
+                {{ claim.item.location }}
+            </p>
+
+            <p><strong>Claim Date:</strong>
+                {{ claim.created_at }}
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="hidden" name="claim_id"
+                       value="{{ claim.id }}">
+
+                <button type="submit" name="action"
+                        value="Approve">
+                    Approve Claim
+                </button>
+
+                <button type="submit" name="action"
+                        value="Reject">
+                    Reject Claim
+                </button>
+            </form>
+
+        </div>
+        <hr>
+
+    {% empty %}
+        <p>No pending claims available.</p>
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>

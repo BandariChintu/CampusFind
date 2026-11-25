@@ -1,0 +1,67 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+    <title>Student Registration | CampusFind</title>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h1>CampusFind</h1>
+        <p class="subtitle">Create Your Student Account</p>
+
+        <!-- Display Django messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Registration Form -->
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Register</button>
+        </form>
+
+        <hr>
+
+        <!-- Resend Verification Form -->
+        <h3>Already registered but not verified?</h3>
+
+        <p>Enter your email address to receive a new verification link.</p>
+
+        <form method="POST" action="{% url 'resend_verification' %}">
+            {% csrf_token %}
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your registered email"
+                required
+            >
+
+            <button type="submit">Resend Verification Email</button>
+        </form>
+
+        <p class="login-text">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,62 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Claim Item | CampusFind</title>
+
+    <link rel="stylesheet"
+          href="{% static '/css/claim.css' %}">
+</head>
+
+<body>
+
+    <h1>CampusFind</h1>
+
+    <div class="claim-container">
+
+        <h2>Claim Found Item</h2>
+
+        <div class="item-details">
+
+            <h2>{{ item.item_name }}</h2>
+
+            <p><strong>Category:</strong> {{ item.category }}</p>
+
+            <p><strong>Description:</strong> {{ item.description }}</p>
+
+            <p><strong>Location:</strong> {{ item.location }}</p>
+
+            <p><strong>Date:</strong> {{ item.item_date }}</p>
+
+        </div>
+
+        <hr>
+
+        <h2>Submit Your Claim</h2>
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Submit Claim</button>
+
+        </form>
+
+        <a href="{% url 'dashboard' %}" class="back-btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

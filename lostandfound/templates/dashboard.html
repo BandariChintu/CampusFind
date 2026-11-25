@@ -1,0 +1,656 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | CampusFind</title>
+
+    <link rel="stylesheet" href="{% static '/css/dashboard.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>CampusFind</h1>
+        <p>Student Dashboard</p>
+
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
+    </header>
+
+    <main>
+
+        <!-- Welcome Section -->
+        <section>
+            <h2>Welcome, {{ student.student_name }}!</h2>
+            <p>Roll Number: {{ student.roll_number }}</p>
+            <p>Department: {{ student.department }}</p>
+        </section>
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <h3>My Reported Items</h3>
+                <p>{{ total_items }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>My Claims</h3>
+                <p>{{ total_claims }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Claims</h3>
+                <p>{{ pending_claims }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Approved Claims</h3>
+                <p>{{ approved_claims }}</p>
+            </div>
+
+        </section>
+
+
+        <!-- Action Buttons -->
+        <section>
+            <h2>Report an Item</h2>
+
+            <a href="{% url 'report_lost_item' %}">
+                Report Lost Item
+            </a>
+
+            <a href="{% url 'report_found_item' %}">
+                Report Found Item
+            </a>
+        </section>
+
+
+      
+
+<!-- Lost Items -->
+{% with item_photos=item.images.all %}
+
+    {% if item_photos %}
+
+        <button type="button"
+                onclick="toggleImage('lost-images-{{ item.id }}', this)">
+            Show Images
+        </button>
+
+        <div id="lost-images-{{ item.id }}" style="display: none;">
+
+            {% for photo in item_photos %}
+
+                <img src="{{ photo.image.url }}"
+                     alt="{{ item.item_name }} photo {{ forloop.counter }}"
+                     class="item-image">
+
+            {% endfor %}
+
+        </div>
+
+    {% elif item.image %}
+
+        <button type="button"
+                onclick="toggleImage('lost-images-{{ item.id }}', this)">
+            Show Image
+        </button>
+
+        <div id="lost-images-{{ item.id }}" style="display: none;">
+
+            <img src="{{ item.image.url }}"
+                 alt="{{ item.item_name }}"
+                 class="item-image">
+
+        </div>
+
+    {% else %}
+
+        <p>No images uploaded.</p>
+
+    {% endif %}
+
+{% endwith %}
+
+        <!-- Found Items -->
+<section>
+
+    <h2>Recently Reported Found Items</h2>
+
+    {% for item in found_items %}
+
+        <div class="item-card">
+
+            {% with item_photos=item.images.all %}
+
+    {% if item_photos %}
+
+        <button type="button"
+                onclick="toggleImage('found-images-{{ item.id }}', this)">
+            Show Images
+        </button>
+
+        <div id="found-images-{{ item.id }}" style="display: none;">
+
+            {% for photo in item_photos %}
+
+                <img src="{{ photo.image.url }}"
+                     alt="{{ item.item_name }} photo {{ forloop.counter }}"
+                     class="item-image">
+
+            {% endfor %}
+
+        </div>
+
+    {% elif item.image %}
+
+        <button type="button"
+                onclick="toggleImage('found-images-{{ item.id }}', this)">
+            Show Image
+        </button>
+
+        <div id="found-images-{{ item.id }}" style="display: none;">
+
+            <img src="{{ item.image.url }}"
+                 alt="{{ item.item_name }}"
+                 class="item-image">
+
+        </div>
+
+    {% else %}
+
+        <p>No images uploaded.</p>
+
+    {% endif %}
+
+{% endwith %}
+
+            <h3>{{ item.item_name }}</h3>
+
+            <p>Category: {{ item.category }}</p>
+            <p>Description: {{ item.description }}</p>
+            <p>Location: {{ item.location }}</p>
+            <p>Date: {{ item.item_date }}</p>
+            <p>Reported by: {{ item.student.student_name }}</p>
+            <p>Status: {{ item.status }}</p>
+
+            <p>
+                Verification:
+                <strong>{{ item.verification_status }}</strong>
+            </p>
+
+            {% if item.student == student %}
+
+                <a href="{% url 'edit_item' item.id %}" class="edit-btn">
+                    Edit Item
+                </a>
+
+                <a href="{% url 'delete_item' item.id %}" class="delete-btn">
+                    Delete Item
+                </a>
+
+            {% elif item.status == 'Active' %}
+
+                <a href="{% url 'claim_item' item.id %}" class="claim-btn">
+                    Claim Item
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+        <p>No found items reported yet.</p>
+    {% endfor %}
+
+</section>
+        
+        
+
+
+<section class="matches-section">
+
+    <div class="matches-header">
+        <h2>Possible Item Matches</h2>
+        <p>We found some items that might match your reported item.</p>
+    </div>
+
+    {% for match in possible_matches %}
+
+        <div class="match-card">
+
+            <!-- Match Header -->
+            <div class="match-card-header">
+                <div>
+                    <span class="match-label">POSSIBLE MATCH</span>
+                    <h3>Item Comparison</h3>
+                </div>
+
+                {% if match.score >= 80 %}
+                    <span class="match-badge strong-match">
+                        Strong Match
+                    </span>
+                {% elif match.score >= 60 %}
+                    <span class="match-badge moderate-match">
+                        Moderate Match
+                    </span>
+                {% else %}
+                    <span class="match-badge low-match">
+                        Low Match
+                    </span>
+                {% endif %}
+            </div>
+
+
+            <!-- Lost and Found Items -->
+            <div class="comparison-container">
+
+                <!-- Lost Item -->
+                <div class="comparison-box lost-box">
+
+                    <div class="item-type-heading">
+                        <span class="item-icon">🔍</span>
+                        <h4>Lost Item</h4>
+                    </div>
+
+                    <h3>{{ match.lost_item.item_name }}</h3>
+
+                    <div class="item-details">
+                        <p><strong>Category</strong>
+                            {{ match.lost_item.category }}
+                        </p>
+
+                        <p><strong>Color</strong>
+                            {{ match.lost_item.color|default:"Not specified" }}
+                        </p>
+
+                        <p><strong>Location</strong>
+                            {{ match.lost_item.location }}
+                        </p>
+                    </div>
+
+                    {% with lost_photos=match.lost_item.images.all %}
+
+                        {% if lost_photos %}
+
+                            <button type="button"
+                                    class="image-toggle-btn"
+                                    onclick="toggleImage('match-lost-{{ match.lost_item.id }}', this)">
+                                Show Lost Item Images
+                            </button>
+
+                            <div id="match-lost-{{ match.lost_item.id }}"
+                                 class="match-images"
+                                 style="display:none;">
+
+                                {% for photo in lost_photos %}
+                                    <img src="{{ photo.image.url }}"
+                                         alt="Lost item photo"
+                                         class="item-image">
+                                {% endfor %}
+
+                            </div>
+
+                        {% elif match.lost_item.image %}
+
+                            <button type="button"
+                                    class="image-toggle-btn"
+                                    onclick="toggleImage('match-lost-{{ match.lost_item.id }}', this)">
+                                Show Lost Item Image
+                            </button>
+
+                            <div id="match-lost-{{ match.lost_item.id }}"
+                                 class="match-images"
+                                 style="display:none;">
+
+                                <img src="{{ match.lost_item.image.url }}"
+                                     alt="Lost item"
+                                     class="item-image">
+
+                            </div>
+
+                        {% else %}
+
+                            <p class="no-image">No images uploaded.</p>
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                </div>
+
+
+                <!-- Comparison Icon -->
+                <div class="comparison-divider">
+                    <span>VS</span>
+                </div>
+
+
+                <!-- Found Item -->
+                <div class="comparison-box found-box">
+
+                    <div class="item-type-heading">
+                        <span class="item-icon">📍</span>
+                        <h4>Found Item</h4>
+                    </div>
+
+                    <h3>{{ match.found_item.item_name }}</h3>
+
+                    <div class="item-details">
+                        <p><strong>Category</strong>
+                            {{ match.found_item.category }}
+                        </p>
+
+                        <p><strong>Color</strong>
+                            {{ match.found_item.color|default:"Not specified" }}
+                        </p>
+
+                        <p><strong>Location</strong>
+                            {{ match.found_item.location }}
+                        </p>
+                    </div>
+
+                    {% with found_photos=match.found_item.images.all %}
+
+                        {% if found_photos %}
+
+                            <button type="button"
+                                    class="image-toggle-btn"
+                                    onclick="toggleImage('match-found-{{ match.found_item.id }}', this)">
+                                Show Found Item Images
+                            </button>
+
+                            <div id="match-found-{{ match.found_item.id }}"
+                                 class="match-images"
+                                 style="display:none;">
+
+                                {% for photo in found_photos %}
+                                    <img src="{{ photo.image.url }}"
+                                         alt="Found item photo"
+                                         class="item-image">
+                                {% endfor %}
+
+                            </div>
+
+                        {% elif match.found_item.image %}
+
+                            <button type="button"
+                                    class="image-toggle-btn"
+                                    onclick="toggleImage('match-found-{{ match.found_item.id }}', this)">
+                                Show Found Item Image
+                            </button>
+
+                            <div id="match-found-{{ match.found_item.id }}"
+                                 class="match-images"
+                                 style="display:none;">
+
+                                <img src="{{ match.found_item.image.url }}"
+                                     alt="Found item"
+                                     class="item-image">
+
+                            </div>
+
+                        {% else %}
+
+                            <p class="no-image">No images uploaded.</p>
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Similarity Score -->
+            <div class="similarity-container">
+
+                <div class="similarity-heading">
+                    <h3>Similarity Score</h3>
+                    <span class="similarity-value">
+                        {{ match.score }}%
+                    </span>
+                </div>
+
+                <div class="similarity-track">
+                    <div class="similarity-fill"
+                         style="width: {{ match.score }}%;">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Matching Explanations -->
+            <div class="matching-details">
+
+                <h3>Why is this a possible match?</h3>
+
+                <div class="explanation-grid">
+
+                    {% for explanation in match.explanations %}
+
+                        <div class="explanation-item">
+
+                            <span>{{ explanation.label }}</span>
+
+                            {% if explanation.status == "Matched" %}
+
+                                <span class="status-matched">
+                                    ✓ {{ explanation.status }}
+                                </span>
+
+                            {% elif explanation.status == "Similar" or "High similarity" in explanation.status or "Moderate similarity" in explanation.status %}
+
+                                <span class="status-similar">
+                                    ~ {{ explanation.status }}
+                                </span>
+
+                            {% elif explanation.status == "Different" or "Low similarity" in explanation.status %}
+
+                                <span class="status-different">
+                                    ✕ {{ explanation.status }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-unavailable">
+                                    {{ explanation.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Claim Button -->
+            {% if match.lost_item.student == student %}
+
+                <div class="claim-container">
+
+                    <a href="{% url 'claim_item' match.found_item.id %}"
+                       class="claim-btn">
+                        Claim This Item →
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="no-matches">
+            <h3>No Possible Matches Found</h3>
+            <p>We will show potential matches when suitable items are reported.</p>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+
+
+
+
+        <!-- My Reported Items -->
+        
+<section>
+
+    <h2>My Reported Items</h2>
+
+    {% for item in my_items %}
+
+        <div class="item-card">
+
+            <h3>{{ item.item_name }}</h3>
+
+            <p><strong>Category:</strong> {{ item.category }}</p>
+
+            <p><strong>Description:</strong> {{ item.description }}</p>
+
+            <p><strong>Location:</strong> {{ item.location }}</p>
+
+            <p><strong>Date:</strong> {{ item.item_date }}</p>
+
+            <p><strong>Type:</strong> {{ item.item_type }}</p>
+
+            <p><strong>Status:</strong> {{ item.status }}</p>
+
+            <a href="{% url 'edit_item' item.id %}" class="edit-btn">
+                Edit Item
+            </a>
+
+            <a href="{% url 'delete_item' item.id %}" class="delete-btn">
+                Delete Item
+            </a>
+
+            {% if item.status == 'Active' %}
+
+                <form method="POST"
+                    action="{% url 'mark_item_resolved' item.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="resolve-btn">
+                        Mark as Resolved
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <p>You have not reported any items yet.</p>
+
+    {% endfor %}
+
+</section>
+
+
+        <!-- My Claims Section -->
+        <section>
+
+            <h2>My Claims</h2>
+
+            {% for claim in my_claims %}
+
+                <div class="item-card">
+
+                    <h3>{{ claim.item.item_name }}</h3>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ claim.item.category }}
+                    </p>
+
+                    <p>
+                        <strong>Claim Description:</strong>
+                        {{ claim.claim_description }}
+                    </p>
+
+                    <p>
+                        <strong>Contact Number:</strong>
+                        {{ claim.contact_number }}
+                    </p>
+
+                    <p>
+                        <strong>Submitted On:</strong>
+                        {{ claim.created_at|date:"d M Y" }}
+                    </p>
+
+                    <p>
+                        <strong>Claim Status:</strong>
+
+                        {% if claim.claim_status == 'Pending' %}
+
+                            <span class="pending">Pending</span>
+
+                        {% elif claim.claim_status == 'Approved' %}
+
+                            <span class="approved">Approved</span>
+
+                        {% elif claim.claim_status == 'Rejected' %}
+
+                            <span class="rejected">Rejected</span>
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+            {% empty %}
+
+                <p>You have not submitted any claims yet.</p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+<script>
+function toggleImage(imageId, button) {
+    const imageContainer = document.getElementById(imageId);
+
+    if (imageContainer.style.display === "none") {
+        imageContainer.style.display = "block";
+        button.textContent = "Hide Image";
+    } else {
+        imageContainer.style.display = "none";
+        button.textContent = "Show Image";
+    }
+}
+</script>
+</body>
+</html>
+
+<script>
+function toggleImage(imageId, button) {
+
+    const imageContainer = document.getElementById(imageId);
+
+    if (imageContainer.style.display === "none") {
+        imageContainer.style.display = "block";
+        button.textContent = "Hide Images";
+    } else {
+        imageContainer.style.display = "none";
+        button.textContent = "Show Images";
+    }
+
+}
+</script>
