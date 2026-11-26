@@ -66,7 +66,7 @@ CLOUDINARY_STORAGE = {
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or "django-insecure-local-development-key"
 
-DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
+DEBUG = True
 
 ALLOWED_HOSTS = _env_list(
     "ALLOWED_HOSTS",
