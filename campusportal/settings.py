@@ -48,14 +48,15 @@ CLOUDINARY_STORAGE = {
 # SECURITY SETTINGS
 # --------------------------------------------------
 
-SECRET_KEY = os.environ.get(
-    'DJANGO_SECRET_KEY',
-    'django-insecure-local-development-key'
-)
 
-DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
+# SECURITY SETTINGS
 
-import os
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+
+if not SECRET_KEY:
+    SECRET_KEY = 'django-insecure-local-development-key'
+
+DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = [
     'campusfind-osj5.onrender.com',
@@ -66,6 +67,7 @@ ALLOWED_HOSTS = [
 CSRF_TRUSTED_ORIGINS = [
     'https://campusfind-osj5.onrender.com',
 ]
+
 
 # --------------------------------------------------
 # APPLICATIONS
