@@ -330,30 +330,41 @@ def search_items(request):
 
 
 # Student Login
+
 def login(request):
+
+    print("\n========== CAMPUSFIND LOGIN DEBUG ==========")
     print("LOGIN VIEW REACHED")
     print("REQUEST METHOD:", request.method)
-    print("REQUEST HOST HEADER:", request.META.get("HTTP_HOST"))
-    print("SERVER NAME:", request.META.get("SERVER_NAME"))
 
     if request.method == 'POST':
 
-        roll_number = request.POST.get('roll_number')
-        password = request.POST.get('password')
+        roll_number = request.POST.get('roll_number', '').strip()
+        password = request.POST.get('password', '')
 
+        print("LOGIN ATTEMPT - ROLL NUMBER:", roll_number)
+
+        # Authenticate Django user
         user = authenticate(
             request,
             username=roll_number,
             password=password
         )
 
+        print("AUTHENTICATION RESULT:", user is not None)
+
         if user is not None:
 
-            # Check that the account has a verified Student record
+            print("AUTHENTICATED USERNAME:", user.username)
+            print("AUTHENTICATED EMAIL:", user.email)
+
+            # Check whether Student record exists
             student_exists = Student.objects.filter(
                 roll_number=user.username,
                 email__iexact=user.email
             ).exists()
+
+            print("STUDENT RECORD EXISTS:", student_exists)
 
             if not student_exists:
 
@@ -364,17 +375,23 @@ def login(request):
 
                 return render(request, 'login.html')
 
+            # Login successful
             auth_login(request, user)
+
+            print("LOGIN SUCCESSFUL")
 
             return redirect('dashboard')
 
         else:
+
+            print("LOGIN FAILED - INVALID CREDENTIALS")
 
             return render(request, 'login.html', {
                 'error': 'Invalid Roll Number or Password'
             })
 
     return render(request, 'login.html')
+
 
 
 # Report Lost Item
