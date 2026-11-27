@@ -343,6 +343,21 @@ def login(request):
         password = request.POST.get('password', '')
 
         print("LOGIN ATTEMPT - ROLL NUMBER:", roll_number)
+        existing_user = User.objects.filter(
+            username=roll_number
+        ).first()
+
+        print("USER EXISTS:", existing_user is not None)
+
+        if existing_user:
+            print("DATABASE USERNAME:", existing_user.username)
+            print("DATABASE EMAIL:", existing_user.email)
+            print("PASSWORD HASH PREFIX:", existing_user.password[:20])
+            print(
+                "PASSWORD HASH VALID:",
+                existing_user.has_usable_password()
+            )
+                
 
         # Authenticate Django user
         user = authenticate(
