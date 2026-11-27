@@ -331,6 +331,10 @@ def search_items(request):
 
 # Student Login
 def login(request):
+    print("LOGIN VIEW REACHED")
+    print("REQUEST METHOD:", request.method)
+    print("REQUEST HOST HEADER:", request.META.get("HTTP_HOST"))
+    print("SERVER NAME:", request.META.get("SERVER_NAME"))
 
     if request.method == 'POST':
 
